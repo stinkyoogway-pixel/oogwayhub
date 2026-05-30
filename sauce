@@ -1,0 +1,35 @@
+repeat wait() until game:IsLoaded()
+
+local Games = {
+    ["Memesea"] = {10260193230},
+    ["AA"] = {10611639},
+    ["https://api.luarmor.net/files/v3/loaders/24f452a9bd205bc8c83ecad415874ce2.lua"] = {15009415,16819392,35812225,34644452,5292947,9213039,35821155,36029495,361078446,35757133,35119227,614697100,33910482,34783288},
+    ["hecker)"] = {12229756,34873522},
+}
+
+if getgenv().ExecuteYuto ~= nil then
+    return
+end
+
+for i,v in pairs(Games) do
+    for _,k in pairs(v) do
+        if k == game.PlaceId or k == game.CreatorId then
+            getgenv().ExecuteYuto = true
+            if string.find(i, "luarmor") then
+                pcall(function()
+                    repeat task.wait()
+                        if getgenv().Config == nil and getgenv().YutoHub == nil then
+                            spawn(function() loadstring(game:HttpGet(i))() end)
+                        end
+                        task.wait(20)
+                    until getgenv().Config ~= nil or getgenv().YutoHub ~= nil
+                end)
+            else
+                pcall(function()
+                    loadstring(game:HttpGet("https://raw.githubusercontent.com/stinkyoogway-pixel/oogwayhub/main/" .. tostring(i)))()
+                end)
+            end
+            break
+        end
+    end
+end
